@@ -9,12 +9,42 @@ export default function About() {
   return (
     <SpaceLayout>
       <section
-        className="relative bg-white z-4 flex flex-col items-center justify-start gap-[10px] w-full min-h-0 pt-[100px] px-[40px] overflow-visible"
+        className="relative bg-white z-4 flex flex-col items-center justify-start gap-[10px] w-full pt-[100px] px-[40px]"
         id="about"
       >
-        <hr className="w-full border-t-2 border-gray-200" />
+        <div className="relative w-full flex items-center justify-center">
+          <hr className="w-full border-t border-gray-200" />
+          <span className="absolute inset-0 flex justify-center items-center pointer-events-none">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="10"
+                y1="4"
+                x2="10"
+                y2="16"
+                stroke="#777"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="4"
+                y1="10"
+                x2="16"
+                y2="10"
+                stroke="#777"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+        </div>
 
-        <div className="flex md:flex-row md:gap-80 gap-8 flex-col justify-between items-start w-full pt-8 h-[60vh]">
+        <div className="flex lg:flex-row xl:gap-80 lg:gap-40 md:gap-20 gap-8 flex-col justify-between items-start w-full pt-8">
           <div className="flex flex-row items-center justify-start gap-2">
             <span className="bg-red-500 w-4 h-4 rounded"></span>
             <h3 className="text-2xl w-fill text-nowrap font-bold text-black leading-tight">
@@ -23,9 +53,10 @@ export default function About() {
           </div>
           <div className="flex flex-col md:gap-20 gap-8 items-start justify-start">
             <h1
-              className="text-4xl font-bold text-black"
+              className="text-4xl font-extrabold text-black w-full"
               style={{ lineHeight: 1.5 }}
             >
+              <span style={{ whiteSpace: "pre" }}>             </span>
               A digital designer based in los angeles, passionate about creating
               immersive visual experiences. From crafting realistic renderings
               to dynamic animations and interactions.®
@@ -59,25 +90,26 @@ export default function About() {
         </div>
 
         {/* Images */}
-        <div className="flex flex-row items-center my-20 justify-center gap-4 w-full max-w-1800px h-min-content p-0 relative overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full py-8">
           {AboutImages.map((img: AboutImageInterface, index: number) => (
-            <div key={index} className={img.className}>
-              <div className="w-full h-full">
-                <div className="w-full h-full">
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    width={img.width}
-                    height={img.height}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+            <figure
+              key={index}
+              className="flex flex-col items-center justify-center bg-gray-50 rounded-lg shadow hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+            >
+              <img
+                src={img.src}
+                alt={`About visual ${index + 1}`}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                className="w-full h-60 object-cover object-center transition-transform duration-300 hover:scale-105"
+                style={{ aspectRatio: `${img.width}/${img.height}` }}
+              />
+            </figure>
           ))}
         </div>
 
-        <hr className="w-full border-t-2 border-gray-200 my-4" />
+        
       </section>
     </SpaceLayout>
   );

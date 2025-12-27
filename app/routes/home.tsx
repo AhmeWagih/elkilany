@@ -5,6 +5,7 @@ import AnimatedOrangeBackground from "components/Animation/AnimatedOrangeBackgro
 import Hero from "components/Pages/Hero";
 import About from "components/Pages/About";
 import SpaceLayout from "components/Animation/SpaceLayout";
+import Brands from "components/Pages/Brands";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Elkilany" }, { name: "description", content: "Elkilany" }];
@@ -35,6 +36,7 @@ export default function Home() {
             <AnimatedOrangeBackground />
             <Hero />
             <About />
+            <Brands />
           </div>
         </div>
       </div>

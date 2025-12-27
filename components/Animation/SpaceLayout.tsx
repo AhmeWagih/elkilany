@@ -43,7 +43,6 @@ export default function SpaceLayout({ children }: SpaceLayoutProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="space-layout-waves" aria-hidden="true" />
       <div
         className={`space-layout-cursor-dot${
           cursor.visible ? " space-layout-cursor-dot--visible" : ""
