@@ -51,7 +51,7 @@ export default function About() {
               Hey, Just An Intro
             </h3>
           </div>
-          <div className="flex flex-col md:gap-20 gap-8 items-start justify-start">
+          <div className="flex flex-col md:gap-10 gap-8 items-start justify-start">
             <h1
               className="text-4xl font-extrabold text-black w-full"
               style={{ lineHeight: 1.5 }}
@@ -61,6 +61,8 @@ export default function About() {
               immersive visual experiences. From crafting realistic renderings
               to dynamic animations and interactions.®
             </h1>
+
+            <AnimatedButton bg="#eee" />
 
             <div className="flex md:flex-row gap-10 flex-col items-center w-full h-full">
               <div className="flex flex-col items-start justify-start gap-4">

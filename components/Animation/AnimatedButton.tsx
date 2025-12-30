@@ -14,30 +14,24 @@ export default function AnimatedButton({ bg }: AnimatedButtonProps) {
     >
       <div
         className="absolute top-1/2 -translate-y-1/2 left-2 h-11  bg-[#ff462e] rounded-[35px] w-11 group-hover:w-[calc(100%-15px)] transition-all duration-300 ease-out"
-        data-framer-name="Filler"
       />
       <div
         className="absolute left-2 top-1/2 bg-[#ff462e] -translate-y-1/2 w-10 h-10 rounded-[35px] overflow-hidden z-10"
-        data-framer-name="Arrow Placeholder"
       >
         <div
           className="relative w-full h-full flex items-center justify-center"
-          data-framer-name="Arrow"
         >
           <ArrowRight
             className="absolute w-5 h-5 text-white transition-all duration-300 group-hover:-translate-y-6 group-hover:translate-x-6 group-hover:opacity-0"
-            data-framer-name="Arrow 1"
           />
           <ArrowRight
             className="absolute w-5 h-5 text-white translate-y-6 -translate-x-6 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:translate-x-0 group-hover:opacity-100"
-            data-framer-name="Arrow 2"
           />
         </div>
       </div>
-      <div className="relative flex items-center" data-framer-name="Texts">
+      <div className="relative flex items-center">
         <div
-          className="absolute left-14 transition-all duration-300 group-hover:-translate-y-6 group-hover:opacity-0"
-          data-framer-name="Text 1"
+          className="absolute left-14 transition-all duration-300 group-hover:-translate-y-3 group-hover:opacity-0"
         >
           <p className="text-black font-medium whitespace-nowrap px-2 py-3 text-base">
             Get in touch
@@ -45,7 +39,6 @@ export default function AnimatedButton({ bg }: AnimatedButtonProps) {
         </div>
         <div
           className="translate-y-6 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 ml-8"
-          data-framer-name="Text 2"
         >
           <p className="text-white font-medium whitespace-nowrap px-6 py-3 text-base">
             Get in touch

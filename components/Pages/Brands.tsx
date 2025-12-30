@@ -2,6 +2,7 @@ import InfiniteLoop from "components/Animation/InfiniteLoop";
 import { animate, useMotionValue, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import useMeasure from "react-use-measure";
+import BrandsMobile from "./BrandsMobile";
 
 const brands = Array.from({ length: 7 }, (_, idx) => ({
   img: `https://picsum.photos/600/400?${idx + 2}`,
@@ -21,9 +22,7 @@ const Brands = () => {
     if (!width) return;
 
     let controls;
-    // Calculate the width of one set of brands (half the total width)
-    // Each item is 200px (min-w-[200px]) + 16px gap (gap-4)
-    // For seamless loop, we need to move by exactly half the total width
+
     const finalPosition = -width / 2;
 
     if (isFinish) {
@@ -81,7 +80,7 @@ const Brands = () => {
           </svg>
         </span>
       </div>
-      <div className="w-full overflow-hidden my-20">
+      <div className="w-full overflow-hidden my-20 sm:block hidden">
         <motion.div
           className="flex left-0 gap-4"
           ref={ref}
@@ -99,6 +98,9 @@ const Brands = () => {
             <InfiniteLoop key={idx} img={item.img} />
           ))}
         </motion.div>
+      </div>
+      <div className="w-full overflow-hidden my-20 sm:hidden flex justify-center">
+        <BrandsMobile />
       </div>
     </div>
   );

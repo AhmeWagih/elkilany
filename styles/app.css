@@ -94,8 +94,6 @@ button {
   display: flex;
   gap: 20px;
   padding-right: 20px;
-  will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
-  animation: scrolling 10s linear infinite;
 }
 
 @keyframes scrolling {
@@ -313,11 +311,4 @@ button {
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
+

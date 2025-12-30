@@ -107,7 +107,7 @@ export default function Hero() {
 
           <div className="framer-143w83i" data-framer-name="Right">
             <div className="framer-156jp4w" data-framer-name="Body">
-              <div className="xl:block! hidden">
+              <div className="xl:block! hidden!">
                 <AnimatedElement
                   appearId="1ye2l9j"
                   className="framer-1ye2l9j"
@@ -121,11 +121,11 @@ export default function Hero() {
                     className="framer-text framer-styles-preset-1ao0md"
                     data-styles-preset="k4SSJCkQ9"
                   >
-                    {`\t\t\t\t`}{'     '}Hi, I am Clive® I&apos;m a digital
-                    <br className="framer-text" />
-                    {`\t\t`}designer and highly talented 3D
-                    <br className="framer-text" />
-                    {'\t'}renderer with over a decade of experience in the field.
+                    <span style={{ whiteSpace: "pre" }}>                     </span>Hi, I am Clive® I&apos;m a digital
+                    <br />
+                    <span style={{ whiteSpace: "pre" }}>         </span>designer and highly talented 3D
+                    <br />
+                    <span style={{ whiteSpace: "pre" }}>     </span>renderer with over a decade of experience in the field.
                   </p>
                 </AnimatedElement>
               </div>
