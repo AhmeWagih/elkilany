@@ -48,39 +48,8 @@ const Brands = () => {
   }, [xTranslation, width, duration, rerender]);
 
   return (
-    <div className="relative bg-white z-4 flex flex-col items-center justify-start gap-[10px] w-full py-[50px]">
-      <div className="relative w-full flex items-center justify-center">
-        <hr className="w-full border-t-2 border-gray-200" />
-        <span className="absolute inset-0 flex justify-center items-center pointer-events-none">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-          >
-            <line
-              x1="10"
-              y1="4"
-              x2="10"
-              y2="16"
-              stroke="#777"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="4"
-              y1="10"
-              x2="16"
-              y2="10"
-              stroke="#777"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      </div>
-      <div className="w-full overflow-hidden my-20 sm:block hidden">
+    <div className="flex flex-col items-center justify-start w-full">
+      <div className="w-full overflow-hidden sm:block hidden">
         <motion.div
           className="flex left-0 gap-4"
           ref={ref}
@@ -99,7 +68,7 @@ const Brands = () => {
           ))}
         </motion.div>
       </div>
-      <div className="w-full overflow-hidden my-20 sm:hidden flex justify-center">
+      <div className="w-full overflow-hidden sm:hidden flex justify-center">
         <BrandsMobile />
       </div>
     </div>

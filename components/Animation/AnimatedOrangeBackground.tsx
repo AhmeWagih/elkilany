@@ -1,14 +1,10 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function AnimatedOrangeBackground() {
-  // Start fully visible, then collapse into vertical lines (disappear)
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Trigger the "close" animation shortly after mount
     const timer = setTimeout(() => {
       setIsVisible(false);
     }, 50);
@@ -16,11 +12,8 @@ export default function AnimatedOrangeBackground() {
   }, []);
 
   return (
-    <div className="framer-1r7mfyr-container">
+    <div className="framer-1r7mfyr-container" style={{ height: "100%", width: "100%" }}>
       <section
-        className="framer-uYHKJ framer-12ysl9u framer-v-12ysl9u"
-        data-framer-name="1"
-        data-highlight="true"
         style={{ height: "100%", width: "100%" }}
       >
         <div
@@ -104,7 +97,6 @@ export default function AnimatedOrangeBackground() {
               />
             ))}
           </div>
-          {/* Keep original structure for CSS compatibility but hidden */}
           <div
             className="framer-1rd65x"
             data-framer-name="Top"

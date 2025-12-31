@@ -16,12 +16,10 @@ const Navbar = () => {
     return pathname?.startsWith(href);
   };
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -39,99 +37,48 @@ const Navbar = () => {
 
   return (
     <>
-      <nav
-        className="framer-8ub2i framer-o79hjd xl:pt-0! xl:px-0! pt-4! px-5!"
-        style={{ width: "100%" }}
-      >
-        <div className="framer-1ncjz8p" data-framer-name="Left">
-          <Link to="/" data-framer-name="Logo">
-            <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold">
-              ELKILANY
-              <span className="text-red-500">*</span>
-            </h1>
-          </Link>
-        </div>
-        <div
-          className="framer-6z0tfe flex items-center gap-3"
-          data-framer-name="Right"
-        >
-          <div className="framer-fys3mi-container hidden lg:block">
-            <div
-              className="framer-K6JOt framer-xhgtb7 framer-v-xhgtb7"
-              data-framer-name="Home Active"
-              style={
-                {
-                  "--1haypc6": "50",
-                  "--1lrcucg": "0",
-                  "--l92lqt": "calc(calc(max(0, var(--1haypc6)) * 1px) / 2)",
-                  "--srycvf": "row",
-                } as React.CSSProperties
-              }
-            >
-              {navItems.map((item: NavInterface) => {
-                const active = isActive(item.href);
-                return (
-                  <div
-                    key={item.href}
-                    className={
-                      active
-                        ? "framer-1i98391-container"
-                        : "framer-1rcgj5o-container"
-                    }
+      <nav className="flex items-center justify-between px-10 py-5 relative z-20">
+        {/* Logo */}
+        <Link to="/">
+          <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold">
+            ELKILANY
+            <span className="text-red-500">*</span>
+          </h1>
+        </Link>
+
+        <div className="flex items-center gap-6">
+          {/* Links */}
+          <div className="items-center gap-6 hidden lg:flex">
+            {navItems.map((item: NavInterface) => {
+              const active = isActive(item.href);
+              return (
+                <div key={item.href}>
+                  <Link
+                    to={item.href}
+                    className={`cursor-pointer flex flex-row justify-start items-start gap-0.5 w-min h-min p-0 no-underline relative overflow-hidden  nav-link`}
+                    style={{ opacity: active ? 1 : 0.5 }}
                   >
-                    <Link
-                      to={item.href}
-                      className={`framer-E9RME framer-ukWGR framer-R2TDl framer-ig0ue6 framer-v-${active ? "ig0ue6" : "1qmhkpf"} framer-wy6z75 nav-link`}
-                      data-framer-name={active ? "Active" : "Not Active"}
-                      style={{ opacity: active ? 1 : 0.5 }}
-                    >
-                      <div
-                        className="framer-dkkg87 nav-text-animated"
-                        data-framer-name="Text"
-                      >
-                        <div
-                          className="framer-1xn2lzr nav-text-line nav-text-line-1"
-                          data-framer-name="Text 1"
-                          data-framer-component-type="RichTextContainer"
-                        >
-                          <p
-                            className="framer-text framer-styles-preset-wxaxcv"
-                            data-styles-preset="XqthePguL"
-                          >
-                            {item.label}
-                          </p>
-                        </div>
-                        <div
-                          className="nav-text-line nav-text-line-2"
-                          data-framer-name="Text 2"
-                          data-framer-component-type="RichTextContainer"
-                        >
-                          <p
-                            className="framer-text framer-styles-preset-wxaxcv"
-                            data-styles-preset="XqthePguL"
-                          >
-                            {item.label}
-                          </p>
-                        </div>
+                    <div>
+                      <div className="nav-text-line nav-text-line-1">
+                        <p className="text-[20px] font-bold">{item.label}</p>
                       </div>
-                      <div
-                        className="framer-bmdrp8"
-                        data-framer-name="Indicator Text"
-                        data-framer-component-type="RichTextContainer"
-                      >
-                        <p className="framer-text framer-styles-preset-165katf">
-                          {item.number}
-                        </p>
+                      <div className="nav-text-line nav-text-line-2">
+                        <p className="text-[20px] font-bold">{item.label}</p>
                       </div>
-                    </Link>
-                  </div>
-                );
-              })}
-            </div>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold">{item.number}</p>
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
+          {/* Action Button */}
           <div className="hidden lg:block">
             <AnimatedButton bg="#fff" />
           </div>
+          {/* Mobile Icon */}
           <button
             className="lg:hidden bg-transparent border-none cursor-pointer p-2 z-100 text-white transition-opacity duration-200 hover:opacity-80 relative flex items-center justify-center"
             onClick={toggleMobileMenu}
@@ -160,12 +107,12 @@ const Navbar = () => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex justify-between items-center mb-12 w-full">
-            <Link to="/" className="block shrink-0" onClick={toggleMobileMenu}>
+            {/* <Link to="/" className="block shrink-0" onClick={toggleMobileMenu}>
               <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold">
                 ELKILANY
                 <span className="text-red-500">*</span>
               </h1>
-            </Link>
+            </Link> */}
           </div>
 
           <nav className="flex flex-col gap-0 flex-1 w-full">

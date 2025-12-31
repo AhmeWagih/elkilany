@@ -6,6 +6,7 @@ import Hero from "components/Pages/Hero";
 import About from "components/Pages/About";
 import SpaceLayout from "components/Animation/SpaceLayout";
 import Brands from "components/Pages/Brands";
+import Services from "components/Pages/Services";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Elkilany" }, { name: "description", content: "Elkilany" }];
@@ -13,33 +14,57 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   return (
-    <main>
-      <div id="main">
-        <div>
-          <div
-            data-framer-root
-            className="framer-1LFm6 framer-HRyUm framer-7N8nv framer-egofE framer-3G9Hd framer-mwMoq framer-VC1v6 framer-YChPM framer-xn4b9 framer-ukWGR framer-FMd0R framer-Te4i1 framer-PbO6T framer-6WsSh framer-72rtr7"
-            data-framer-cursor="11ey75h"
-            style={{ minHeight: "100vh", width: "auto" }}
-          >
-            <div className="h-2" data-framer-name="Top" id="top"></div>
-            <AnimatedElement
-              immediate={true}
-              appearId="navbar"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="framer-xxmqpg-container"
-            >
+    <div>
+      <SpaceLayout>
+        <div className="relative">
+          <Hero />
+          <div className="absolute inset-0 z-20 h-full w-full">
+            <div className="absolute top-0 left-0 right-0 z-10 pointer-events-auto">
+              <div className="h-2 w-full bg-[#FF462E]"></div>
               <Navbar />
-            </AnimatedElement>
-            <AnimatedOrangeBackground />
-            <Hero />
-            <About />
-            <Brands />
+            </div>
+            <div className="absolute inset-0 z-30 pointer-events-none">
+              <AnimatedOrangeBackground />
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+        <div className="flex flex-col gap-20 bg-white">
+          <About />
+          <div className="relative w-full flex items-center justify-center">
+            <hr className="w-full border-t-2 border-gray-200" />
+            <span className="absolute inset-0 flex justify-center items-center pointer-events-none">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line
+                  x1="10"
+                  y1="4"
+                  x2="10"
+                  y2="16"
+                  stroke="#777"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="4"
+                  y1="10"
+                  x2="16"
+                  y2="10"
+                  stroke="#777"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </div>
+          <Brands />
+          <Services />
+        </div>
+      </SpaceLayout>
+    </div>
   );
 }

@@ -1,4 +1,6 @@
 declare module 'components/Animation/SplashCursor' {
+  import { RefObject } from 'react';
+  
   interface SplashCursorProps {
     SIM_RESOLUTION?: number;
     DYE_RESOLUTION?: number;
@@ -14,6 +16,7 @@ declare module 'components/Animation/SplashCursor' {
     COLOR_UPDATE_SPEED?: number;
     BACK_COLOR?: { r: number; g: number; b: number };
     TRANSPARENT?: boolean;
+    containerRef?: RefObject<HTMLElement | null>;
   }
 
   const SplashCursor: React.ComponentType<SplashCursorProps>;

@@ -14,7 +14,8 @@ function SplashCursor({
   SHADING = true,
   COLOR_UPDATE_SPEED = 10,
   BACK_COLOR = { r: 0.5, g: 0, b: 0 },
-  TRANSPARENT = true
+  TRANSPARENT = true,
+  containerRef = null
 }) {
   const canvasRef = useRef(null);
 
@@ -961,7 +962,20 @@ function SplashCursor({
       return hash;
     }
 
+    function isMouseInContainer(clientX, clientY) {
+      if (!containerRef || !containerRef.current) return true; // If no container, allow everywhere
+      const container = containerRef.current;
+      const rect = container.getBoundingClientRect();
+      return (
+        clientX >= rect.left &&
+        clientX <= rect.right &&
+        clientY >= rect.top &&
+        clientY <= rect.bottom
+      );
+    }
+
     window.addEventListener('mousedown', e => {
+      if (!isMouseInContainer(e.clientX, e.clientY)) return;
       let pointer = pointers[0];
       let posX = scaleByPixelRatio(e.clientX);
       let posY = scaleByPixelRatio(e.clientY);
@@ -970,6 +984,7 @@ function SplashCursor({
     });
 
     document.body.addEventListener('mousemove', function handleFirstMouseMove(e) {
+      if (!isMouseInContainer(e.clientX, e.clientY)) return;
       let pointer = pointers[0];
       let posX = scaleByPixelRatio(e.clientX);
       let posY = scaleByPixelRatio(e.clientY);
@@ -980,6 +995,7 @@ function SplashCursor({
     });
 
     window.addEventListener('mousemove', e => {
+      if (!isMouseInContainer(e.clientX, e.clientY)) return;
       let pointer = pointers[0];
       let posX = scaleByPixelRatio(e.clientX);
       let posY = scaleByPixelRatio(e.clientY);
@@ -989,6 +1005,7 @@ function SplashCursor({
 
     document.body.addEventListener('touchstart', function handleFirstTouchStart(e) {
       const touches = e.targetTouches;
+      if (touches.length > 0 && !isMouseInContainer(touches[0].clientX, touches[0].clientY)) return;
       let pointer = pointers[0];
       for (let i = 0; i < touches.length; i++) {
         let posX = scaleByPixelRatio(touches[i].clientX);
@@ -1001,6 +1018,7 @@ function SplashCursor({
 
     window.addEventListener('touchstart', e => {
       const touches = e.targetTouches;
+      if (touches.length > 0 && !isMouseInContainer(touches[0].clientX, touches[0].clientY)) return;
       let pointer = pointers[0];
       for (let i = 0; i < touches.length; i++) {
         let posX = scaleByPixelRatio(touches[i].clientX);
@@ -1013,6 +1031,7 @@ function SplashCursor({
       'touchmove',
       e => {
         const touches = e.targetTouches;
+        if (touches.length > 0 && !isMouseInContainer(touches[0].clientX, touches[0].clientY)) return;
         let pointer = pointers[0];
         for (let i = 0; i < touches.length; i++) {
           let posX = scaleByPixelRatio(touches[i].clientX);
@@ -1047,7 +1066,8 @@ function SplashCursor({
     SHADING,
     COLOR_UPDATE_SPEED,
     BACK_COLOR,
-    TRANSPARENT
+    TRANSPARENT,
+    containerRef
   ]);
 
   return (
